@@ -6,6 +6,7 @@ import CarCard from './CarCard.jsx';
 import SkeletonLoader from './SkeletonLoader.jsx';
 import { WelcomeState, EmptyState, ErrorState } from './StatusStates.jsx';
 
+
 const UserForm = () => {
   const [formData, setFormData] = useState({
     brand: '',
@@ -52,7 +53,7 @@ const UserForm = () => {
     setHasSearched(true);
 
     try {
-      const response = await axios.post('http://localhost:5000/api/cars/recommend', formData);
+      const response = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/cars/recommend`, formData);
       setRecommendedCars(response.data);
     } catch (err) {
       setError(err.response?.data?.error || err.message || 'Something went wrong');
